@@ -1,14 +1,18 @@
-import { Geist, Geist_Mono } from "next/font/google";
+import { Special_Elite, Tourney, Slackey } from "next/font/google";
+import 
 import "./globals.css";
+import WikiaHeader from "@/components/WikiaHeader.js";
 
-const geistSans = Geist({
-  variable: "--font-geist-sans",
+const tourney = Tourney({
+  variable: "--font-tourney",
   subsets: ["latin"],
+  weight:["900"],
 });
 
-const geistMono = Geist_Mono({
-  variable: "--font-geist-mono",
+const specialElite = Special_Elite({
+  variable: "--font-special-elite",
   subsets: ["latin"],
+  weight:["400"],
 });
 
 export const metadata = {
@@ -20,8 +24,9 @@ export default function RootLayout({ children }) {
   return (
     <html lang="en">
       <body
-        className={`${geistSans.variable} ${geistMono.variable} antialiased`}
+        className={`${tourney.variable} ${specialElite.variable} antialiased`}
       >
+        <WikiaHeader/>
         {children}
       </body>
     </html>
