@@ -1,15 +1,14 @@
 'use client'
 import {useState, useEffect, useCallback} from 'react'
 import axios from "axios"
-import CharacterCard from './CharacterCard';
 import CharacterCardSingle from './CharacterCardSingle';
 
 const CharacterContainer = ({id}) => {
+    const BASE_URL = "https://rickandmortyapi.com/api"
+
     const [character, setCharacter] = useState({});
     const [loading, setLoading] = useState(true);
     const [error, setError] = useState(false);
-
-    const BASE_URL = "https://rickandmortyapi.com/api"
     
     const getCharacter = useCallback(async () => {
         try{

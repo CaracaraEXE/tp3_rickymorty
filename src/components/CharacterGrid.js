@@ -30,9 +30,9 @@ const CharacterGrid = () => {
 
   return (
     <div>
-      <h1>characters</h1>
+      <h2>characters</h2>
       {!loading && 
-      <section className='grid grid-cols-10 gap-1 max-w-[1200px] mx-auto my-0 px-10'>
+      <section className='grid grid-cols-6 gap-1 mx-auto my-0 h-[30em] overflow-y-scroll rounded-3xl'>
       {characters.map((character) => <CharacterCard key={character.id} character={character}/>)}
       </section>
       }

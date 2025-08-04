@@ -4,20 +4,19 @@ import Link from "next/link"
 const CharacterCard = ({character}) => {
 
   return (
-    <article className="col-span-3 bg-emerald-900 p-5 rounded-3xl text-white">
-        <h2 className="text-[1.25em] mb-2">{character.name}</h2>
-        <div>
-            <Image
-                src={character.image}
-                alt={character.name}
-                width={200}
-                height={200}
-                className="rounded-t-3xl"
-            ></Image>
-        </div>
-        <p>{character.status}</p>
-        <p>{character.origin.name}</p>
-        <Link href={`character/${character.id}`} className="bg-orange-400 flex rounded-2xl p-4 justify-center hover:bg-amber-700">View More owo</Link>
+    <article className="chara_card col-span-3 shadow-2xs px-5 py-3 flex flex-col justify-center bg-lime-200 border-lime-200 hover:bg-green-700 hover:text-white hover:border-lime-100 border-2 items-center rounded-3xl">
+        <Link href={`character/${character.id}`}>
+          <h2 className="mb-2 text-center leading-6 min-w-[8em]">{character.name}</h2>
+          <div>
+              <Image
+                  src={character.image}
+                  alt={character.name}
+                  width={150}
+                  height={150}
+                  className="m-auto rounded-3xl"
+              ></Image>
+          </div>
+        </Link>
     </article>
   )
 }

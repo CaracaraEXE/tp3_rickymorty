@@ -1,7 +1,13 @@
-import { Special_Elite, Tourney, Slackey } from "next/font/google";
-import 
+import { Special_Elite, Tourney, Jolly_Lodger } from "next/font/google";
+import LubbaDub from "next/font/local"
 import "./globals.css";
 import WikiaHeader from "@/components/WikiaHeader.js";
+
+const jollyLodger = Jolly_Lodger({
+  variable: "--font-jl",
+  subsets: ["latin"],
+  weight:["400"],
+})
 
 const tourney = Tourney({
   variable: "--font-tourney",
@@ -24,7 +30,7 @@ export default function RootLayout({ children }) {
   return (
     <html lang="en">
       <body
-        className={`${tourney.variable} ${specialElite.variable} antialiased`}
+        className={`${tourney.variable} ${specialElite.variable} ${jollyLodger.variable} antialiased`}
       >
         <WikiaHeader/>
         {children}

@@ -4,6 +4,7 @@ import React from 'react'
 import axios from 'axios'
 import {useState, useEffect, useCallback} from 'react'
 import LocationCard from './LocationCard'
+import Link from 'next/link'
 
 const LocationGrid = () => {
 
@@ -28,12 +29,23 @@ const LocationGrid = () => {
   }, [getLocations])
 
   return (
-    <div className=''>
+    <div>
     {!loading &&
-    locations.map(location => 
-      <LocationCard key={location.id} location={location}/>
-    )
+    <>
+    <h2>Locations</h2>
+    <ul className='h-[30em] overflow-y-scroll rounded-3xl'>
+      {locations.map(location =>
+        <li key={location.id} className='text-center text-[0.95em] bg-lime-200 hover:bg-green-700 hover:text-white hover:border-lime-100 border-lime-200 border-2  rounded-3xl'>
+          <Link href={`location/${location.id}`}>
+            {location.name}
+          </Link>
+          </li>
+      )}
+    </ul>
+
+    </>
     }
+
     {loading && "Loading"}
     </div>
   )

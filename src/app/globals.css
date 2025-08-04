@@ -7,8 +7,62 @@
 @theme inline{
   --font-tourney:var(--font-tourney);
   --font-special-elite:var(--font-special-elite);
+  --font-jl:var(--font-jl);
 }
 
-h1, h2,h3{
+@-webkit-keyframes glow {
+  from {
+    text-shadow: 0 0 5px #fff, 0 0 5px #fff, 0 0 5px #adff2f, 0 0 5px #adff2f, 0 0 5px #adff2f, 0 0 5px #adff2f, 0 0 5px #adff2f;
+  }
+  to {
+    text-shadow: 0 0 5px #fff, 0 0 5px #adff2f, 0 0 10px #adff2f, 0 0 10px #adff2f, 0 0 10px #adff2f, 0 0 10px #adff2f, 0 0 10px #adff2f;
+  }
+}
+
+body{
+  background-color:rgb(3, 3, 49);
+background-image:
+radial-gradient(white, rgba(255,255,255,.2) 2px, transparent 40px),
+radial-gradient(white, rgba(255,255,255,.15) 1px, transparent 30px),
+radial-gradient(white, rgba(255,255,255,.1) 2px, transparent 40px),
+radial-gradient(rgba(255,255,255,.4), rgba(255,255,255,.1) 2px, transparent 30px);
+background-size: 550px 550px, 350px 350px, 250px 250px, 150px 150px;
+background-position: 0 0, 40px 60px, 130px 270px, 70px 100px;
+font-family: var(--font-tourney);
+}
+
+.wikia_header h1{
+      -webkit-text-stroke: 1.5px darkblue;
+      
+  -webkit-animation: glow 1s ease-in-out infinite alternate;
+  -moz-animation: glow 1s ease-in-out infinite alternate;
+  animation: glow 1s ease-in-out infinite alternate; 
+}
+
+h1, .wikia_header p, h2{
+    font-family: var(--font-jl);
+
+}
+
+h2:not(.chara_card h2){
+  font-size: 2.5em;
+  text-align: center;
+  color:white;
+}
+
+.chara_card h2{
+  font-size: 1.5em;
+}
+
+h3{
   font-family: var(--font-tourney);
+}
+
+li{
+  margin: 0.25em;
+  padding: 0.5em;
+}
+
+.episode_list li{
+   padding-left: 1.5em;
 }
