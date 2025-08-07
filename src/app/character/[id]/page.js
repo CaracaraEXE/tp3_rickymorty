@@ -1,4 +1,5 @@
 import CharacterContainer from '@/components/CharacterContainer'
+import Link from 'next/link';
 import React from 'react'
 
 const CharacterPage = ({params}) => {

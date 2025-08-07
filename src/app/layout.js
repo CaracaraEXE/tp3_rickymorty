@@ -2,6 +2,7 @@ import { Special_Elite, Tourney, Jolly_Lodger } from "next/font/google";
 import LubbaDub from "next/font/local"
 import "./globals.css";
 import WikiaHeader from "@/components/WikiaHeader.js";
+import { AppContextProvider } from "@/contexts/AppContext";
 
 const jollyLodger = Jolly_Lodger({
   variable: "--font-jl",
@@ -32,8 +33,10 @@ export default function RootLayout({ children }) {
       <body
         className={`${tourney.variable} ${specialElite.variable} ${jollyLodger.variable} antialiased`}
       >
+        <AppContextProvider>
         <WikiaHeader/>
         {children}
+        </AppContextProvider>
       </body>
     </html>
   );

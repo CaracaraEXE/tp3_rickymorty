@@ -1,6 +1,8 @@
 'use client'
 import axios from 'axios'
+import Link from 'next/link'
 import React, { useCallback, useState, useEffect } from 'react'
+
 
 const LocationCard = ({id}) => {
 
@@ -28,7 +30,13 @@ const LocationCard = ({id}) => {
   return (
     <div>
         {!loading && 
-                  <p>{location.name}</p>
+        <section className='bg-amber-200 m-10 p-15 rounded-3xl w-fit mx-auto'>
+          <Link href={"/"}>Go Back!</Link>
+          <h1 className='text-5xl'>{location.name}</h1>
+          <p>Type: <span>{location.type}</span></p>
+          <p>Dimension: <span>{location.dimension}</span></p>
+
+        </section>
 
         }
         {loading && <p>SUCKEEEEEEEEEEEEEEEEEEER</p>}    </div>

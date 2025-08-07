@@ -12,27 +12,28 @@ const CharacterGrid = () => {
       const [loading, setLoading] = useState(true);
       const [error, setError] = useState(false);
   
-      const getCharacters = useCallback(async () => {
-          try{
-              const response = await axios.get(`${BASE_URL}/character`);
-              setCharacters(response.data.results);
-              setLoading(false);
-          } catch(error){
-              setError(true);
-              console.log("OOPS")
-          }
-      },[]);
+useEffect(() => {
+const getCharacters = async () => {
+  setLoading(true);
+    try{
+        const response = await axios.get(`${BASE_URL}/character`);
+        setCharacters(response.data.results);
+        setLoading(false);
+    } catch(error){
+        setError(true);
+        console.log("OOPS")
+    }
+  }   
   
-       useEffect(() => {
-          getCharacters();
-      }, [getCharacters]);
-  
+getCharacters();
+}
+,[]);  
 
   return (
     <div>
       <h2>characters</h2>
       {!loading && 
-      <section className='grid grid-cols-6 gap-1 mx-auto my-0 h-[30em] overflow-y-scroll rounded-3xl'>
+      <section className='grid grid-cols-12 gap-1 mx-auto my-0 h-[20em] overflow-y-scroll rounded-3xl'>
       {characters.map((character) => <CharacterCard key={character.id} character={character}/>)}
       </section>
       }
